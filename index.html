@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Nguyễn Duy Tuấn Đạt</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #090b10;
+  --surface: #0e1117;
+  --surface2: #131720;
+  --border: rgba(0,229,255,0.1);
+  --border2: rgba(0,229,255,0.2);
+  --cyan: #00e5ff;
+  --cyan-dim: rgba(0,229,255,0.6);
+  --cyan-glow: rgba(0,229,255,0.12);
+  --purple: #7c3aed;
+  --purple-dim: rgba(124,58,237,0.5);
+  --purple-glow: rgba(124,58,237,0.12);
+  --green: #00ff9f;
+  --green-dim: rgba(0,255,159,0.6);
+  --text: #e2e8f0;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+  --gold: #f0a500;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body {
+  font-family:'Space Grotesk',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* === SCANLINE OVERLAY === */
+body::before {
+  content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);
+  pointer-events:none;z-index:9999;
+}
+
+/* === NAV === */
+nav {
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:60px;
+  background:rgba(9,11,16,0.9);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;
+}
+.nav-logo {
+  font-family:'Space Mono',monospace;
+  font-size:0.95rem;color:var(--cyan);
+  text-decoration:none;letter-spacing:0.05em;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.nav-logo-bracket{color:var(--text-muted)}
+.nav-links{display:flex;gap:0.25rem;list-style:none}
+.nav-links a {
+  text-decoration:none;color:var(--text-muted);
+  font-size:0.78rem;font-weight:400;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.4rem 1rem;
+  border:1px solid transparent;
+  transition:all 0.2s;
+  font-family:'Space Mono',monospace;
+}
+.nav-links a:hover{color:var(--cyan);border-color:var(--border2)}
+.nav-links a.active{color:var(--cyan);border-color:var(--border2);background:var(--cyan-glow)}
+
+/* === PAGE WRAPPER === */
+.page{display:none;padding-top:60px;min-height:100vh}
+.page.active{display:block;animation:fadeUp 0.4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===================== PAGE 1: GIỚI THIỆU ===================== */
+.hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 60px);
+}
+.hero-left{
+  padding:5rem 4rem 5rem 5rem;
+  display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid var(--border);
+  position:relative;
+}
+.hero-left::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;bottom:0;
+  background:radial-gradient(ellipse 60% 60% at 0% 50%,var(--purple-glow),transparent);
+  pointer-events:none;
+}
+.hero-tag-row{
+  display:flex;align-items:center;gap:0.75rem;
+  margin-bottom:2rem;
+  font-family:'Space Mono',monospace;
+  font-size:0.7rem;color:var(--cyan);letter-spacing:0.15em;
+}
+.tag-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
+.hero-name{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(2.8rem,4.5vw,4.5rem);
+  font-weight:600;line-height:1.05;
+  color:var(--text);margin-bottom:0.4rem;
+  position:relative;
+}
+.hero-name-sub{
+  font-size:1.1rem;font-weight:300;
+  color:var(--cyan);letter-spacing:0.05em;
+  font-family:'Space Mono',monospace;
+  margin-bottom:1.75rem;display:block;
+}
+.hero-desc{
+  font-size:0.9rem;color:var(--text-muted);
+  line-height:1.8;max-width:400px;margin-bottom:2rem;
+}
+.hero-chips{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2.5rem}
+.chip{
+  padding:0.3rem 0.85rem;
+  border:1px solid var(--border2);
+  background:var(--cyan-glow);
+  color:var(--cyan-dim);
+  font-size:0.75rem;letter-spacing:0.06em;
+  font-family:'Space Mono',monospace;
+  transition:all 0.2s;cursor:default;
+}
+.chip:hover{background:rgba(0,229,255,0.2);color:var(--cyan)}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.info-cell{
+  background:var(--surface);
+  padding:1rem 1.25rem;
+}
+.info-cell-label{
+  font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--text-muted);font-family:'Space Mono',monospace;margin-bottom:0.3rem;
+}
+.info-cell-val{font-size:0.9rem;color:var(--text);font-weight:500}
+
+/* Hero right — tech canvas */
+.hero-right{
+  position:relative;overflow:hidden;
+  background:var(--surface);
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-right canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-quote{
+  position:absolute;bottom:2.5rem;left:2.5rem;right:2.5rem;z-index:2;
+  border-left:2px solid var(--cyan);
+  padding:1rem 1.25rem;
+  background:rgba(9,11,16,0.7);
+  backdrop-filter:blur(8px);
+}
+.hero-quote p{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:0.9rem;color:var(--text-dim);line-height:1.7;font-style:italic;
+}
+.hero-quote cite{
+  display:block;margin-top:0.4rem;
+  font-size:0.7rem;color:var(--cyan);
+  font-family:'Space Mono',monospace;letter-spacing:0.1em;
+}
+
+/* Goals section */
+.section{padding:4rem 5rem}
+.sec-label{
+  font-family:'Space Mono',monospace;
+  font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.75rem;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.sec-title{
+  font-size:1.8rem;font-weight:600;color:var(--text);
+  margin-bottom:2.5rem;
+}
+
+.goals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.goal-card{
+  background:var(--surface);padding:2rem 1.75rem;
+  position:relative;overflow:hidden;
+  transition:background 0.3s;
+}
+.goal-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.goal-card:hover{background:var(--surface2)}
+.goal-card:hover::before{transform:scaleX(1)}
+.goal-num{
+  font-family:'Space Mono',monospace;
+  font-size:2.5rem;font-weight:700;
+  color:rgba(0,229,255,0.1);line-height:1;
+  margin-bottom:1rem;display:block;
+}
+.goal-title{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.5rem}
+.goal-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.7}
+
+.purpose-grid{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
+.purpose-aside p{
+  font-size:1.1rem;color:var(--text-dim);line-height:1.7;font-style:italic;
+  border-left:2px solid var(--purple);padding-left:1.25rem;
+  font-family:'Space Grotesk',sans-serif;
+}
+.purpose-list{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.purpose-item{
+  background:var(--surface);padding:1.25rem 1.5rem;
+  display:flex;align-items:flex-start;gap:1rem;
+  transition:background 0.2s;
+}
+.purpose-item:hover{background:var(--surface2)}
+.purpose-icon{
+  width:34px;height:34px;flex-shrink:0;margin-top:2px;
+  border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  background:var(--cyan-glow);
+}
+.purpose-icon svg{width:15px;height:15px;stroke:var(--cyan);fill:none;stroke-width:1.5}
+.purpose-item-title{font-size:0.875rem;font-weight:600;color:var(--text);margin-bottom:0.25rem}
+.purpose-item-desc{font-size:0.8rem;color:var(--text-muted);line-height:1.6}
+
+/* ===================== PAGE 2: DỰ ÁN ===================== */
+.projects-header{
+  padding:4rem 5rem 2rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;
+}
+.projects-header h1{
+  font-size:2.5rem;font-weight:600;color:var(--text);
+}
+.projects-header h1 span{color:var(--cyan)}
+.projects-header p{color:var(--text-muted);font-size:0.85rem;line-height:1.7;max-width:380px}
+
+.status-bar{
+  display:flex;gap:0;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+.status-stat{
+  padding:1.25rem 2.5rem;
+  border-right:1px solid var(--border);
+  flex:1;text-align:center;
+}
+.status-stat:last-child{border-right:none}
+.status-num{
+  font-family:'Space Mono',monospace;
+  font-size:1.8rem;font-weight:700;
+  color:var(--cyan);line-height:1;display:block;
+}
+.status-lbl{
+  font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--text-muted);font-family:'Space Mono',monospace;margin-top:0.3rem;
+}
+
+.projects-list{padding:0 5rem 5rem}
+
+.project-card{
+  border:1px solid var(--border);
+  background:var(--surface);
+  margin-top:1.25rem;
+  overflow:hidden;
+  transition:border-color 0.2s;
+  position:relative;
+}
+.project-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--cyan),var(--purple));
+  opacity:0;transition:opacity 0.3s;
+}
+.project-card:hover,.project-card.open{border-color:var(--border2)}
+.project-card:hover::before,.project-card.open::before{opacity:1}
+
+.project-card-header{
+  display:grid;grid-template-columns:auto 1fr auto;
+  align-items:center;gap:1.5rem;
+  padding:1.25rem 1.75rem;
+  cursor:pointer;
+}
+.project-badge{
+  width:44px;height:44px;
+  border:1px solid var(--border2);
+  background:var(--cyan-glow);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Mono',monospace;
+  font-size:1rem;color:var(--cyan);font-weight:700;flex-shrink:0;
+}
+.project-lesson{
+  font-size:0.68rem;color:var(--cyan);
+  letter-spacing:0.12em;text-transform:uppercase;
+  font-family:'Space Mono',monospace;margin-bottom:0.2rem;
+}
+.project-title{font-size:0.95rem;font-weight:600;color:var(--text)}
+.project-toggle{
+  width:30px;height:30px;border:1px solid var(--border);
+  background:transparent;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all 0.2s;
+}
+.project-toggle:hover{border-color:var(--cyan);background:var(--cyan-glow)}
+.project-toggle svg{width:14px;height:14px;stroke:var(--text-muted);fill:none;stroke-width:2;transition:transform 0.3s}
+.project-card.open .project-toggle svg{transform:rotate(180deg);stroke:var(--cyan)}
+
+.project-body{display:none;padding:0 1.75rem 1.75rem;animation:slideDown 0.3s ease}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.project-card.open .project-body{display:block}
+
+/* Link row */
+.link-row{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:0.75rem 1rem;
+  border:1px solid var(--border);
+  background:var(--bg);margin-bottom:1.25rem;
+  transition:border-color 0.2s;
+}
+.link-row:focus-within{border-color:var(--cyan)}
+.link-row-label{
+  font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--text-muted);white-space:nowrap;flex-shrink:0;
+  font-family:'Space Mono',monospace;
+}
+.link-row input{
+  flex:1;border:none;background:transparent;
+  font-family:'Space Mono',monospace;font-size:0.8rem;
+  color:var(--text);outline:none;min-width:0;
+}
+.link-row input::placeholder{color:var(--text-muted);font-style:italic}
+.link-row-btn{
+  padding:0.4rem 1rem;background:var(--cyan);color:var(--bg);
+  border:none;cursor:pointer;
+  font-family:'Space Mono',monospace;font-size:0.7rem;
+  letter-spacing:0.08em;text-transform:uppercase;font-weight:700;
+  white-space:nowrap;transition:all 0.2s;flex-shrink:0;
+}
+.link-row-btn:hover{background:var(--green)}
+.link-dot{width:7px;height:7px;border-radius:50%;background:var(--border2);flex-shrink:0;transition:background 0.3s}
+.link-dot.has-link{background:var(--green);box-shadow:0 0 6px var(--green)}
+.link-result{font-size:0.78rem;margin-bottom:1.25rem;min-height:1.2em;padding-left:0.25rem}
+.link-result a{color:var(--cyan);text-decoration:none;word-break:break-all;font-family:'Space Mono',monospace}
+.link-result a:hover{text-decoration:underline}
+.link-result-empty{color:var(--text-muted);font-style:italic}
+.save-confirm{
+  display:inline-block;font-size:0.75rem;color:var(--green);
+  opacity:0;transition:opacity 0.3s;margin-left:0.5rem;
+  font-family:'Space Mono',monospace;
+}
+.save-confirm.show{opacity:1}
+
+/* Content panels */
+.project-body-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.content-panel{background:var(--bg);padding:1.5rem}
+.content-panel-label{
+  font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:1rem;display:flex;align-items:center;gap:0.6rem;
+  font-family:'Space Mono',monospace;
+}
+.content-panel-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.content-panel ul{padding-left:1rem;margin:0;color:var(--text-dim);font-size:0.84rem;line-height:1.8}
+.content-panel ul li{margin-bottom:0.3rem}
+
+.process-steps{list-style:none!important;padding:0!important}
+.process-steps li{
+  display:flex;gap:0.75rem;padding:0.6rem 0;
+  border-bottom:1px solid var(--border);font-size:0.84rem;line-height:1.6;color:var(--text-dim);
+}
+.process-steps li:last-child{border-bottom:none}
+.step-num{
+  font-family:'Space Mono',monospace;font-size:0.75rem;
+  color:var(--cyan);flex-shrink:0;width:18px;padding-top:2px;font-weight:700;
+}
+
+/* ===================== PAGE 3: TỔNG KẾT ===================== */
+.summary-hero{
+  padding:5rem;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.summary-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 80% at 80% 50%,var(--purple-glow),transparent),
+             radial-gradient(ellipse 30% 60% at 10% 80%,var(--cyan-glow),transparent);
+  pointer-events:none;
+}
+.summary-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.summary-eyebrow{
+  font-family:'Space Mono',monospace;font-size:0.68rem;
+  color:var(--cyan);letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:1.25rem;display:flex;align-items:center;gap:0.75rem;
+}
+.summary-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--cyan)}
+.summary-title{
+  font-size:clamp(2rem,3.5vw,3rem);font-weight:600;
+  color:var(--text);line-height:1.15;margin-bottom:1rem;
+}
+.summary-title em{color:var(--cyan);font-style:normal}
+.summary-sub{color:var(--text-muted);font-size:0.875rem;line-height:1.8;max-width:400px}
+
+.skills-matrix{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.skill-cell{background:var(--surface2);padding:1.25rem}
+.skill-cell-num{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--cyan);letter-spacing:0.1em;margin-bottom:0.3rem}
+.skill-cell-name{font-size:0.875rem;color:var(--text);font-weight:500}
+.skill-cell-bar{margin-top:0.6rem;height:2px;background:var(--border)}
+.skill-cell-bar-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));border-radius:2px}
+
+/* Summary cards — filled content */
+.summary-section{padding:4rem 5rem}
+.summary-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.summary-card{background:var(--surface);padding:2rem 1.75rem;position:relative}
+.summary-card-icon{
+  width:38px;height:38px;border:1px solid var(--border2);
+  background:var(--cyan-glow);display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.25rem;
+}
+.summary-card-icon svg{width:17px;height:17px;stroke:var(--cyan);fill:none;stroke-width:1.5}
+.summary-card-label{
+  font-family:'Space Mono',monospace;font-size:0.65rem;
+  color:var(--cyan);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.6rem;
+}
+.summary-card-title{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.75rem}
+.summary-card-text{font-size:0.84rem;color:var(--text-muted);line-height:1.75}
+
+/* Timeline challenges */
+.challenges-section{padding:0 5rem 4rem}
+.challenges-label{
+  font-family:'Space Mono',monospace;font-size:0.68rem;
+  color:var(--cyan);letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:0.75rem;display:flex;align-items:center;gap:0.75rem;
+}
+.challenges-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.challenges-title{font-size:1.6rem;font-weight:600;color:var(--text);margin-bottom:2rem}
+
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,var(--cyan),var(--purple))}
+.timeline-item{
+  position:relative;margin-bottom:1.25rem;
+  padding:1.5rem;background:var(--surface);border:1px solid var(--border);
+  margin-left:1.25rem;transition:border-color 0.2s;
+}
+.timeline-item:hover{border-color:var(--border2)}
+.timeline-item::before{
+  content:'';position:absolute;left:-1.75rem;top:1.6rem;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--cyan);
+}
+.timeline-tag{
+  font-family:'Space Mono',monospace;font-size:0.65rem;
+  color:var(--cyan);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.5rem;
+}
+.timeline-text{font-size:0.875rem;color:var(--text-muted);line-height:1.75}
+
+/* Principles grid */
+.principles-section{padding:0 5rem 4rem}
+.principles-label{
+  font-family:'Space Mono',monospace;font-size:0.68rem;
+  color:var(--purple);letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:0.75rem;display:flex;align-items:center;gap:0.75rem;
+}
+.principles-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.principles-title{font-size:1.6rem;font-weight:600;color:var(--text);margin-bottom:2rem}
+.principles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.principle-card{
+  background:var(--surface);padding:1.5rem 1.25rem;
+  border-top:2px solid transparent;transition:all 0.2s;
+}
+.principle-card:hover{background:var(--surface2);border-top-color:var(--purple)}
+.principle-num{
+  font-family:'Space Mono',monospace;font-size:0.65rem;
+  color:var(--purple);letter-spacing:0.1em;margin-bottom:0.5rem;
+}
+.principle-name{font-size:0.9rem;font-weight:600;color:var(--text);margin-bottom:0.4rem}
+.principle-desc{font-size:0.78rem;color:var(--text-muted);line-height:1.6}
+
+/* Print row */
+.summary-print-row{
+  padding:2rem 5rem 4rem;
+  display:flex;align-items:center;gap:1rem;
+  border-top:1px solid var(--border);
+}
+.btn-primary{
+  padding:0.75rem 2rem;background:var(--cyan);color:var(--bg);
+  border:none;cursor:pointer;font-family:'Space Mono',monospace;
+  font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:700;
+  transition:background 0.2s;
+}
+.btn-primary:hover{background:var(--green)}
+.btn-ghost{
+  padding:0.75rem 2rem;background:transparent;color:var(--text-muted);
+  border:1px solid var(--border);cursor:pointer;
+  font-family:'Space Mono',monospace;font-size:0.75rem;
+  letter-spacing:0.1em;text-transform:uppercase;
+  transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);
+  padding:1.5rem 5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--surface);
+}
+footer p{font-size:0.75rem;color:var(--text-muted);font-family:'Space Mono',monospace}
+
+/* Responsive */
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .hero{grid-template-columns:1fr}.hero-right{display:none}
+  .hero-left{padding:3rem 2rem}
+  .section,.summary-section,.challenges-section,.principles-section,.summary-print-row{padding-left:2rem;padding-right:2rem}
+  .goals-grid,.summary-cards,.principles-grid{grid-template-columns:1fr}
+  .purpose-grid,.summary-hero-inner{grid-template-columns:1fr}
+  .project-body-grid{grid-template-columns:1fr}
+  .projects-header,.projects-list{padding-left:2rem;padding-right:2rem}
+  .summary-hero{padding:3rem 2rem}
+  footer{padding:1.5rem 2rem;flex-direction:column;gap:0.5rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#" onclick="return showPage('intro')">
+    <span class="nav-logo-bracket">[</span>NDTĐ<span class="nav-logo-bracket">]</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="return showPage('intro')" id="nav-intro" class="active">Giới thiệu</a></li>
+    <li><a href="#" onclick="return showPage('projects')" id="nav-projects">Dự án</a></li>
+    <li><a href="#" onclick="return showPage('summary')" id="nav-summary">Tổng kết</a></li>
+  </ul>
+</nav>
+
+<!-- ========== PAGE 1 ========== -->
+<div id="page-intro" class="page active">
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag-row">
+        <span class="tag-dot"></span>
+        PORTFOLIO KỸ THUẬT SỐ · 2025
+      </div>
+      <h1 class="hero-name">Nguyễn Duy<br>Tuấn Đạt</h1>
+      <span class="hero-name-sub">// Sinh viên Công nghệ</span>
+      <p class="hero-desc">
+        Ngành <strong style="color:var(--text)">Công Nghệ Kỹ Thuật Điện tử–Viễn Thông</strong> — đang xây dựng nền tảng kỹ năng số và ứng dụng AI để sẵn sàng cho kỷ nguyên công nghệ.
+      </p>
+      <div class="hero-chips">
+        <span class="chip">Công nghệ số</span>
+        <span class="chip">Trí tuệ nhân tạo</span>
+        <span class="chip">Điện tử-Viễn thông</span>
+        <span class="chip">Kỹ năng số</span>
+      </div>
+      <div class="info-grid">
+        <div class="info-cell">
+          <p class="info-cell-label">Mã số sinh viên</p>
+          <p class="info-cell-val">25022163</p>
+        </div>
+        <div class="info-cell">
+          <p class="info-cell-label">Lớp / Trường</p>
+          <p class="info-cell-val">EC7 · ĐH Công Nghệ</p>
+        </div>
+        <div class="info-cell">
+          <p class="info-cell-label">Học kỳ</p>
+          <p class="info-cell-val">HK2 · 2025–2026</p>
+        </div>
+        <div class="info-cell">
+          <p class="info-cell-label">Môn học</p>
+          <p class="info-cell-val">Nhập môn CNSO & ƯDTTNT</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <canvas id="networkCanvas"></canvas>
+      <div class="hero-quote">
+        <p>"Học không phải là nhận thông tin — học là thay đổi cách nhìn thế giới."</p>
+        <cite>// Triết lý học tập cá nhân</cite>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="sec-label">01 — Mục tiêu</p>
+    <h2 class="sec-title">Những gì tôi muốn đạt được</h2>
+    <div class="goals-grid">
+      <div class="goal-card">
+        <span class="goal-num">01</span>
+        <p class="goal-title">Thành thạo kỹ năng số</p>
+        <p class="goal-desc">Nắm vững công cụ quản lý tệp, tìm kiếm thông tin học thuật và làm việc trong môi trường kỹ thuật số chuyên nghiệp.</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-num">02</span>
+        <p class="goal-title">Ứng dụng AI có trách nhiệm</p>
+        <p class="goal-desc">Sử dụng các công cụ AI sáng tạo, đạo đức và minh bạch; phân biệt rõ ranh giới giữa hỗ trợ hợp lý và gian lận học thuật.</p>
+      </div>
+      <div class="goal-card">
+        <span class="goal-num">03</span>
+        <p class="goal-title">Xây dựng danh tiếng số</p>
+        <p class="goal-desc">Tạo portfolio kỹ thuật số chuyên nghiệp — điểm khởi đầu cho hành trình giới thiệu năng lực bản thân trong tương lai.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <p class="sec-label">02 — Mục tiêu Portfolio</p>
+    <h2 class="sec-title">Portfolio này phục vụ điều gì?</h2>
+    <div class="purpose-grid">
+      <div class="purpose-aside">
+        <p>Hơn một bài tập — đây là bước đầu xây dựng danh tiếng số trong kỷ nguyên AI.</p>
+      </div>
+      <div class="purpose-list">
+        <div class="purpose-item">
+          <div class="purpose-icon"><svg viewBox="0 0 24 24"><path d="M9 12h6M9 16h6M7 8h10M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg></div>
+          <div>
+            <p class="purpose-item-title">Lưu trữ kết quả học tập</p>
+            <p class="purpose-item-desc">Tổng hợp và trình bày 6 bài tập thành phần một cách có hệ thống, phản ánh quá trình học và phát triển kỹ năng số.</p>
+          </div>
+        </div>
+        <div class="purpose-item">
+          <div class="purpose-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          <div>
+            <p class="purpose-item-title">Giới thiệu năng lực bản thân</p>
+            <p class="purpose-item-desc">Công cụ để nhà tuyển dụng, đối tác hoặc giảng viên hiểu được điểm mạnh và tiềm năng phát triển của tôi.</p>
+          </div>
+        </div>
+        <div class="purpose-item">
+          <div class="purpose-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+          <div>
+            <p class="purpose-item-title">Minh chứng kỹ năng cụ thể</p>
+            <p class="purpose-item-desc">Bằng chứng rõ ràng cho từng kỹ năng: quản lý tệp, tìm kiếm học thuật, Prompt Engineering đến sử dụng AI có đạo đức.</p>
+          </div>
+        </div>
+        <div class="purpose-item">
+          <div class="purpose-icon"><svg viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/><path d="M12 6v6l4 2"/></svg></div>
+          <div>
+            <p class="purpose-item-title">Nền tảng cho tương lai</p>
+            <p class="purpose-item-desc">Điểm khởi đầu để tiếp tục cập nhật kỹ năng mới trong suốt hành trình học tập và phát triển sự nghiệp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 — Nguyễn Duy Tuấn Đạt · Portfolio Kỹ Thuật Số</p>
+    <p>Nhập môn Công nghệ Số & Ứng dụng Trí tuệ Nhân tạo</p>
+  </footer>
+</div>
+
+<!-- ========== PAGE 2 ========== -->
+<div id="page-projects" class="page">
+  <div class="projects-header">
+    <div>
+      <h1>Dự án <span>&</span> Bài tập</h1>
+      <p>6 bài tập thành phần đã hoàn thành. Nhấn vào từng card để xem chi tiết và dán link nộp bài.</p>
+    </div>
+  </div>
+  <div class="status-bar">
+    <div class="status-stat">
+      <span class="status-num" id="stat-done">0</span>
+      <span class="status-lbl">Đã có link</span>
+    </div>
+    <div class="status-stat">
+      <span class="status-num">6</span>
+      <span class="status-lbl">Tổng bài tập</span>
+    </div>
+    <div class="status-stat">
+      <span class="status-num" id="stat-pct">0%</span>
+      <span class="status-lbl">Hoàn thành</span>
+    </div>
+  </div>
+  <div class="projects-list" id="projects-list"></div>
+  <footer>
+    <p>© 2025 — Nguyễn Duy Tuấn Đạt · Portfolio Kỹ Thuật Số</p>
+    <p>Nhập môn Công nghệ Số & Ứng dụng Trí tuệ Nhân tạo</p>
+  </footer>
+</div>
+
+<!-- ========== PAGE 3: TỔNG KẾT ========== -->
+<div id="page-summary" class="page">
+  <div class="summary-hero">
+    <div class="summary-hero-inner">
+      <div>
+        <p class="summary-eyebrow">Tổng kết · Portfolio</p>
+        <h1 class="summary-title">Nhìn lại<br><em>hành trình</em><br>học tập</h1>
+        <p class="summary-sub">Qua 6 bài tập và một học kỳ làm việc với các công cụ số và AI, tôi đã xây dựng được nền tảng kỹ năng vững chắc — từ quản lý tệp đến sử dụng AI có đạo đức.</p>
+      </div>
+      <div class="skills-matrix">
+        <div class="skill-cell">
+          <p class="skill-cell-num">BÀI 1</p>
+          <p class="skill-cell-name">Quản lý tệp & thư mục</p>
+          <div class="skill-cell-bar"><div class="skill-cell-bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-cell">
+          <p class="skill-cell-num">BÀI 2</p>
+          <p class="skill-cell-name">Tìm kiếm học thuật</p>
+          <div class="skill-cell-bar"><div class="skill-cell-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-cell">
+          <p class="skill-cell-num">BÀI 3</p>
+          <p class="skill-cell-name">Prompt Engineering</p>
+          <div class="skill-cell-bar"><div class="skill-cell-bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-cell">
+          <p class="skill-cell-num">BÀI 4</p>
+          <p class="skill-cell-name">Hợp tác trực tuyến</p>
+          <div class="skill-cell-bar"><div class="skill-cell-bar-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-cell">
+          <p class="skill-cell-num">BÀI 5</p>
+          <p class="skill-cell-name">Sáng tạo nội dung AI</p>
+          <div class="skill-cell-bar"><div class="skill-cell-bar-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-cell">
+          <p class="skill-cell-num">BÀI 6</p>
+          <p class="skill-cell-name">AI có trách nhiệm</p>
+          <div class="skill-cell-bar"><div class="skill-cell-bar-fill" style="width:92%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cảm nhận -->
+  <section class="summary-section">
+    <p class="sec-label">01 — Cảm nhận cá nhân</p>
+    <h2 class="sec-title">Trải nghiệm & cảm nhận</h2>
+    <div class="summary-cards">
+      <div class="summary-card">
+        <div class="summary-card-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/><path d="M12 8v4l3 3"/></svg></div>
+        <p class="summary-card-label">Trải nghiệm</p>
+        <p class="summary-card-title">Quá trình thực hiện</p>
+        <p class="summary-card-text">
+          Đây là lần đầu tôi xây dựng một portfolio kỹ thuật số từ đầu. Ban đầu tôi khá bỡ ngỡ vì chưa quen với việc tổ chức và trình bày kiến thức theo dạng sản phẩm số. Nhưng qua từng bài tập, mọi thứ dần trở nên rõ ràng hơn. Điều thú vị nhất là thấy được sự liên kết giữa các kỹ năng — từ cách đặt tên tệp đúng quy tắc đến cách viết prompt hiệu quả, tất cả đều phục vụ cho một mục tiêu làm việc thông minh hơn trong môi trường số.
+        </p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <p class="summary-card-label">Kỹ năng cốt lõi</p>
+        <p class="summary-card-title">Kiến thức quan trọng nhất</p>
+        <p class="summary-card-text">
+          Trong tất cả các kỹ năng đã học, <strong style="color:var(--text)">Prompt Engineering</strong> và <strong style="color:var(--text)">tư duy sử dụng AI có trách nhiệm</strong> là hai điều tôi thấy có giá trị nhất và chắc chắn sẽ ứng dụng nhiều nhất. Biết cách "nói chuyện" với AI một cách rõ ràng và có chủ đích giúp tiết kiệm rất nhiều thời gian. Còn tư duy đạo đức AI giúp tôi tránh được những rủi ro không đáng có trong học thuật và công việc sau này.
+        </p>
+      </div>
+      <div class="summary-card">
+        <div class="summary-card-icon"><svg viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 00-3-3l-4 9v11h11.28a2 2 0 002-1.7l1.38-9a2 2 0 00-2-2.3H14z"/><path d="M7 22H4a2 2 0 01-2-2v-7a2 2 0 012-2h3"/></svg></div>
+        <p class="summary-card-label">Tâm đắc nhất</p>
+        <p class="summary-card-title">Điểm tự hào</p>
+        <p class="summary-card-text">
+          Tôi tự hào nhất về <strong style="color:var(--text)">Bài 6 — AI có trách nhiệm</strong>. Đây là bài tập đòi hỏi tôi phải thực sự suy nghĩ sâu về bản thân mình sử dụng AI như thế nào, thay vì chỉ làm theo yêu cầu. Việc tự xây dựng bộ 7 nguyên tắc cá nhân — thay vì copy từ đâu đó — cho thấy tôi đã nội tâm hóa được những giá trị quan trọng về đạo đức công nghệ. Đây là hành trang tinh thần quan trọng nhất tôi mang theo từ môn học này.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thách thức -->
+  <section class="challenges-section">
+    <p class="challenges-label">02 — Thách thức & Bài học</p>
+    <h2 class="challenges-title">Những khó khăn đã vượt qua</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <p class="timeline-tag">Thách thức 1 — Tổ chức tư duy</p>
+        <p class="timeline-text">Khó khăn lớn nhất ban đầu là chuyển từ cách học thụ động (nghe giảng, ghi chép) sang cách học chủ động (làm sản phẩm, giải thích quá trình). Tôi đã phải học lại cách đặt câu hỏi "Tại sao mình làm vậy?" thay vì chỉ "Làm gì?" — điều này mất khá nhiều thời gian để quen nhưng rất đáng giá.</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-tag">Thách thức 2 — Ranh giới đạo đức AI</p>
+        <p class="timeline-text">Bài 6 đặt ra câu hỏi rất khó: đâu là ranh giới giữa "dùng AI hỗ trợ học tập" và "gian lận học thuật"? Không có câu trả lời đen trắng rõ ràng. Tôi đã tham khảo nhiều nguồn, thảo luận và cuối cùng đúc kết rằng: tính <em style="color:var(--text)">minh bạch và kiểm chứng</em> chính là chìa khóa — AI có thể giúp ý tưởng, nhưng hiểu biết thật sự phải đến từ chính mình.</p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-tag">Bài học lớn nhất</p>
+        <p class="timeline-text">Công nghệ không thay thế tư duy — nó khuếch đại tư duy. Người biết đặt câu hỏi đúng sẽ dùng AI hiệu quả gấp nhiều lần người chỉ biết copy kết quả. Môn học này không chỉ dạy tôi các công cụ số mà còn dạy tôi <strong style="color:var(--text)">tư duy của một người làm việc trong kỷ nguyên AI</strong> — chủ động, có trách nhiệm và không ngừng học hỏi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Nguyên tắc -->
+  <section class="principles-section">
+    <p class="principles-label">03 — Bộ nguyên tắc cá nhân</p>
+    <h2 class="principles-title">7 nguyên tắc sử dụng AI có trách nhiệm</h2>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <p class="principle-num">01</p>
+        <p class="principle-name">Minh bạch</p>
+        <p class="principle-desc">Luôn ghi rõ khi có sự hỗ trợ của AI trong bài làm. Không giả vờ công việc của AI là của mình.</p>
+      </div>
+      <div class="principle-card">
+        <p class="principle-num">02</p>
+        <p class="principle-name">Kiểm chứng</p>
+        <p class="principle-desc">Mọi thông tin do AI cung cấp đều phải được xác minh lại qua nguồn đáng tin cậy trước khi sử dụng.</p>
+      </div>
+      <div class="principle-card">
+        <p class="principle-num">03</p>
+        <p class="principle-name">Học thật sự</p>
+        <p class="principle-desc">AI chỉ là công cụ hỗ trợ tư duy. Hiểu biết thật sự phải đến từ quá trình tự nghiên cứu và suy nghĩ của bản thân.</p>
+      </div>
+      <div class="principle-card">
+        <p class="principle-num">04</p>
+        <p class="principle-name">Tôn trọng IP</p>
+        <p class="principle-desc">Không dùng AI để tạo nội dung vi phạm bản quyền hoặc sao chép tác phẩm của người khác.</p>
+      </div>
+      <div class="principle-card">
+        <p class="principle-num">05</p>
+        <p class="principle-name">Phản ánh liên tục</p>
+        <p class="principle-desc">Thường xuyên tự hỏi: "Mình đang dùng AI đúng cách không?" để điều chỉnh thói quen sử dụng.</p>
+      </div>
+      <div class="principle-card">
+        <p class="principle-num">06</p>
+        <p class="principle-name">Tuân thủ quy định</p>
+        <p class="principle-desc">Nắm rõ và tuân thủ chính sách AI của UET cũng như các quy định pháp luật liên quan.</p>
+      </div>
+      <div class="principle-card">
+        <p class="principle-num">07</p>
+        <p class="principle-name">Bảo vệ dữ liệu</p>
+        <p class="principle-desc">Không chia sẻ thông tin cá nhân nhạy cảm lên các công cụ AI công khai; bảo vệ quyền riêng tư của bản thân và người khác.</p>
+      </div>
+      <div class="principle-card" style="border-top:2px solid var(--cyan);background:var(--surface2)">
+        <p class="principle-num" style="color:var(--cyan)">∞</p>
+        <p class="principle-name" style="color:var(--cyan)">Định hướng</p>
+        <p class="principle-desc">Tiếp tục cập nhật bộ nguyên tắc này khi công nghệ và hoàn cảnh thay đổi — đây là tài liệu sống, không phải quy tắc cứng nhắc.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="summary-print-row">
+    <button class="btn-primary" onclick="window.print()">Xuất PDF</button>
+    <button class="btn-ghost" onclick="return showPage('projects')">Xem dự án</button>
+  </div>
+
+  <footer>
+    <p>© 2025 — Nguyễn Duy Tuấn Đạt · Portfolio Kỹ Thuật Số</p>
+    <p>Nhập môn Công nghệ Số & Ứng dụng Trí tuệ Nhân tạo</p>
+  </footer>
+</div>
+
+<script>
+/* ====== DATA ====== */
+const PROJECTS = [
+  {
+    id:'bai1',badge:'1',lesson:'Bài tập 1 · Mục 1.4',
+    title:'Thao tác cơ bản với tệp tin và thư mục',
+    goal:['Thực hành tổ chức hệ thống tệp tin và thư mục theo cấu trúc logic, khoa học.','Xây dựng quy tắc đặt tên tệp nhất quán, dễ tìm kiếm và mở rộng.'],
+    steps:['Phân tích nhu cầu lưu trữ và phân loại các nhóm tài liệu cần quản lý.','Thiết kế sơ đồ cấu trúc thư mục theo cấp bậc: môn học → chủ đề → loại file.','Đặt tên tệp theo quy tắc: ngày_môn_nội dung (VD: 2025-03_CNSO_BaiTap1.pdf).','Chụp ảnh màn hình minh họa cấu trúc và viết báo cáo giải thích lý do thiết kế.']
+  },
+  {
+    id:'bai2',badge:'2',lesson:'Bài tập 2 · Mục 2.4',
+    title:'Tìm kiếm và đánh giá thông tin học thuật',
+    goal:['Thành thạo các toán tử tìm kiếm nâng cao (site:, filetype:, AND/OR/NOT) trên Google Scholar và các CSDL học thuật.','Đánh giá độ tin cậy và chất lượng nguồn thông tin bằng tiêu chí CRAAP và khung phân tích học thuật.'],
+    steps:['Chọn chủ đề nghiên cứu và xác định từ khóa tiếng Việt lẫn tiếng Anh.','Thực hiện tìm kiếm với ít nhất 3–4 toán tử nâng cao, chụp màn hình kết quả.','Thu thập 5–7 nguồn học thuật, áp dụng tiêu chí CRAAP đánh giá từng nguồn.','Lập bảng so sánh và viết nhận xét về độ tin cậy của từng nguồn.']
+  },
+  {
+    id:'bai3',badge:'3',lesson:'Bài tập 2 · Mục 3.4',
+    title:'Viết Prompt hiệu quả cho các tác vụ học tập',
+    goal:['Nắm vững nguyên tắc viết prompt rõ ràng, cụ thể theo cấu trúc: vai trò – bối cảnh – yêu cầu – định dạng.','So sánh và phân tích sự khác biệt giữa prompt đơn giản và prompt kỹ thuật cao, từ đó cải thiện chất lượng đầu ra AI.'],
+    steps:['Viết prompt ban đầu (zero-shot) cho một tác vụ học tập cụ thể, ghi lại kết quả AI.','Áp dụng nguyên tắc Prompt Engineering: thêm vai trò, bối cảnh, ràng buộc định dạng.','Chạy lại prompt cải tiến, so sánh đầu ra và ghi nhận sự khác biệt về chất lượng.','Viết báo cáo phân tích lý do prompt cải tiến cho kết quả tốt hơn.']
+  },
+  {
+    id:'bai4',badge:'4',lesson:'Bài tập 3 · Mục 4.4',
+    title:'Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm',
+    goal:['Thực hành sử dụng công cụ quản lý dự án (Trello, Notion...) để phân công và theo dõi tiến độ nhóm.','Xây dựng quy trình phối hợp trực tuyến hiệu quả giữa các thành viên theo thời gian thực.'],
+    steps:['Thiết lập không gian làm việc nhóm trên công cụ được chọn, tạo board/workspace chung.','Phân công nhiệm vụ cụ thể cho từng thành viên, đặt deadline và mức ưu tiên.','Thực hiện dự án trong ít nhất 1 tuần, cập nhật tiến độ hằng ngày trên công cụ.','Chụp màn hình minh chứng quá trình hợp tác, viết nhận xét về hiệu quả công cụ.']
+  },
+  {
+    id:'bai5',badge:'5',lesson:'Bài tập 2 · Mục 5.4',
+    title:'Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung',
+    goal:['Trải nghiệm quy trình sáng tạo nội dung số có sự hỗ trợ của AI (văn bản, hình ảnh hoặc video).','Hiểu rõ vai trò của con người và AI trong quy trình sáng tạo, biết kiểm soát và tinh chỉnh đầu ra.'],
+    steps:['Xác định chủ đề và loại nội dung cần tạo (bài viết, poster, clip ngắn...).','Sử dụng ít nhất 2 công cụ AI khác nhau (VD: Claude cho văn bản, Canva AI cho hình ảnh).','Tinh chỉnh đầu ra qua nhiều vòng lặp prompt, ghi lại từng phiên bản thay đổi.','Hoàn thiện sản phẩm cuối, mô tả chi tiết các bước và công cụ đã sử dụng trong báo cáo.']
+  },
+  {
+    id:'bai6',badge:'6',lesson:'Bài tập 4 · Mục 6.4',
+    title:'Sử dụng AI có trách nhiệm trong học tập và nghiên cứu',
+    goal:['Hiểu và vận dụng các nguyên tắc sử dụng AI có đạo đức trong bối cảnh học thuật tại UET.','Xây dựng bộ nguyên tắc cá nhân (5–7 điều) về sử dụng AI có trách nhiệm dựa trên thực tiễn và nghiên cứu.'],
+    steps:['Nghiên cứu chính sách AI của UET và các khung đạo đức AI quốc tế (UNESCO, EU AI Act).','Thực hiện bài luận về "Tác động AI đến thị trường lao động Việt Nam 2024–2030" có hỗ trợ AI minh bạch: 3 prompt ghi rõ mục đích, kết quả AI xác minh lại qua VnExpress và Tuổi Trẻ.','Phân tích ranh giới đạo đức: xác định đâu là hỗ trợ hợp lý và đâu là gian lận học thuật.','Đúc kết 7 nguyên tắc cá nhân: Minh bạch – Kiểm chứng – Học thật sự – Tôn trọng IP – Phản ánh liên tục – Tuân thủ quy định – Bảo vệ dữ liệu.','Thiết kế infographic tóm tắt bộ nguyên tắc để chia sẻ cộng đồng.']
+  }
+];
+
+const linkStore = {
+  'bai1': 'https://drive.google.com/file/d/1HyrQoM9mK94WCOgBX4g0cOC0wJwuwadw/view?usp=sharing',
+  'bai2': 'https://drive.google.com/file/d/1hfL4jwZ7VAFZs5B3_CMtnq1zzDFUOOYr/view?usp=sharing',
+  'bai3': 'https://drive.google.com/file/d/1vXoKsxPHrFL1FwK9ojFStbsYRax-t3L6/view?usp=sharing',
+  'bai4': 'https://drive.google.com/file/d/15RytkLsreasaaONDNdJ_nyNzTiOm6cHI/view?usp=sharing',
+  'bai5': 'https://drive.google.com/file/d/1m4BzbIZ99KYyrw7IKce1fDuFWCmPTDYL/view?usp=sharing',
+  'bai6': 'https://drive.google.com/file/d/1pphoQ5Z89An5o0CR1Way-hAlmAh5AFVk/view?usp=sharing',
+};
+
+/* ====== NAV ====== */
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.getElementById('nav-'+page).classList.add('active');
+  window.scrollTo(0,0);
+  return false;
+}
+
+/* ====== RENDER PROJECTS ====== */
+function renderProjects(){
+  const list=document.getElementById('projects-list');
+  list.innerHTML='';
+  PROJECTS.forEach(proj=>{
+    const card=document.createElement('div');
+    card.className='project-card';
+    card.id='card-'+proj.id;
+    const goalHtml=proj.goal.map(g=>`<li>${g}</li>`).join('');
+    const stepsHtml=proj.steps.map((s,i)=>`<li><span class="step-num">${i+1}.</span><span>${s}</span></li>`).join('');
+    card.innerHTML=`
+      <div class="project-card-header" onclick="toggleCard('${proj.id}')">
+        <div class="project-badge">${proj.badge}</div>
+        <div class="project-meta">
+          <p class="project-lesson">${proj.lesson}</p>
+          <p class="project-title">${proj.title}</p>
+        </div>
+        <button class="project-toggle" onclick="event.stopPropagation();toggleCard('${proj.id}')">
+          <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+      <div class="project-body">
+        <div class="link-row">
+          <span class="link-dot ${linkStore[proj.id]?'has-link':''}" id="dot-${proj.id}"></span>
+          <span class="link-row-label">Link nộp bài</span>
+          <input type="text" id="link-${proj.id}" value="${linkStore[proj.id]||''}" placeholder="Dán link Google Drive / Notion / GitHub..." oninput="previewLink('${proj.id}')">
+          <button class="link-row-btn" onclick="confirmLink('${proj.id}')">Lưu</button>
+          <span class="save-confirm" id="confirm-${proj.id}">✓ OK</span>
+        </div>
+        <div class="link-result" id="result-${proj.id}">${linkStore[proj.id] ? `<a href="${linkStore[proj.id]}" target="_blank" rel="noopener">${linkStore[proj.id]}</a>` : '<span class=\"link-result-empty\">Chưa có link</span>'}</div>
+        <div class="project-body-grid">
+          <div class="content-panel">
+            <p class="content-panel-label">Mục tiêu học tập</p>
+            <ul>${goalHtml}</ul>
+          </div>
+          <div class="content-panel">
+            <p class="content-panel-label">Quy trình thực hiện</p>
+            <ul class="process-steps">${stepsHtml}</ul>
+          </div>
+        </div>
+      </div>`;
+    list.appendChild(card);
+  });
+  updateStats();
+}
+
+function toggleCard(id){document.getElementById('card-'+id).classList.toggle('open')}
+
+function previewLink(id){
+  const val=document.getElementById('link-'+id).value.trim();
+  document.getElementById('dot-'+id).style.background=val?'#9af5c8':'';
+}
+
+function confirmLink(id){
+  const val=document.getElementById('link-'+id).value.trim();
+  linkStore[id]=val;
+  const res=document.getElementById('result-'+id);
+  const dot=document.getElementById('dot-'+id);
+  if(val){
+    res.innerHTML=`<a href="${val}" target="_blank" rel="noopener">${val}</a>`;
+    dot.classList.add('has-link');dot.style.background='';
+  } else {
+    res.innerHTML='<span class="link-result-empty">Chưa có link</span>';
+    dot.classList.remove('has-link');dot.style.background='';
+  }
+  const c=document.getElementById('confirm-'+id);
+  c.classList.add('show');setTimeout(()=>c.classList.remove('show'),2000);
+  updateStats();
+}
+
+function updateStats(){
+  const done=PROJECTS.filter(p=>linkStore[p.id]).length;
+  document.getElementById('stat-done').textContent=done;
+  document.getElementById('stat-pct').textContent=Math.round(done/PROJECTS.length*100)+'%';
+}
+
+/* ====== ANIMATED CANVAS — neural network ====== */
+function initCanvas(){
+  const canvas=document.getElementById('networkCanvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let W,H,nodes,animId;
+
+  function resize(){
+    W=canvas.offsetWidth;H=canvas.offsetHeight;
+    canvas.width=W;canvas.height=H;
+    buildNodes();
+  }
+
+  function buildNodes(){
+    nodes=[];
+    const count=38;
+    for(let i=0;i<count;i++){
+      nodes.push({
+        x:Math.random()*W,y:Math.random()*H,
+        vx:(Math.random()-0.5)*0.5,vy:(Math.random()-0.5)*0.5,
+        r:Math.random()*2+1.5,
+        a:Math.random()*Math.PI*2
+      });
+    }
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+
+    // edges
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<130){
+          const alpha=(1-dist/130)*0.4;
+          const grad=ctx.createLinearGradient(nodes[i].x,nodes[i].y,nodes[j].x,nodes[j].y);
+          grad.addColorStop(0,`rgba(0,229,255,${alpha})`);
+          grad.addColorStop(1,`rgba(124,58,237,${alpha})`);
+          ctx.beginPath();ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);
+          ctx.strokeStyle=grad;ctx.lineWidth=0.8;ctx.stroke();
+        }
+      }
+    }
+    // nodes
+    nodes.forEach((n,i)=>{
+      const pulse=0.7+0.3*Math.sin(n.a);
+      // glow
+      const grd=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,n.r*4);
+      grd.addColorStop(0,i%3===0?'rgba(0,229,255,0.3)':'rgba(124,58,237,0.3)');
+      grd.addColorStop(1,'transparent');
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r*4,0,Math.PI*2);ctx.fillStyle=grd;ctx.fill();
+      // core
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r*pulse,0,Math.PI*2);
+      ctx.fillStyle=i%3===0?'rgba(0,229,255,0.9)':'rgba(124,58,237,0.9)';ctx.fill();
+    });
+  }
+
+  function update(){
+    nodes.forEach(n=>{
+      n.x+=n.vx;n.y+=n.vy;n.a+=0.02;
+      if(n.x<0||n.x>W)n.vx*=-1;
+      if(n.y<0||n.y>H)n.vy*=-1;
+    });
+    draw();
+    animId=requestAnimationFrame(update);
+  }
+
+  window.addEventListener('resize',()=>{cancelAnimationFrame(animId);resize();update()});
+  resize();update();
+}
+
+/* ====== INIT ====== */
+renderProjects();
+initCanvas();
+</script>
+</body>
+</html>
